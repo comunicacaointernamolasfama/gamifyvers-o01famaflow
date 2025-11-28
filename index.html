@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabela de Regras de Gamificação</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #4a0000 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #dc0000 0%, #8b0000 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: white;
+            color: #dc0000;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1em;
+            margin: 15px 0 10px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .version-info {
+            font-size: 0.95em !important;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .section {
+            padding: 40px;
+        }
+
+        .section-title {
+            font-size: 2em;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title.positive {
+            color: #dc0000;
+        }
+
+        .section-title.negative {
+            color: #1a1a1a;
+        }
+
+        .section-title .emoji {
+            font-size: 1.3em;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card.positive {
+            border-left: 6px solid #dc0000;
+        }
+
+        .card.negative {
+            border-left: 6px solid #1a1a1a;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #1f2937;
+            flex: 1;
+        }
+
+        .card-points {
+            font-size: 1.8em;
+            font-weight: 900;
+            padding: 8px 16px;
+            border-radius: 10px;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .card-points.positive {
+            background: linear-gradient(135deg, #dc0000, #8b0000);
+            color: white;
+        }
+
+        .card-points.negative {
+            background: linear-gradient(135deg, #1a1a1a, #000000);
+            color: white;
+        }
+
+        .card-info {
+            margin-bottom: 12px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #6b7280;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .info-content {
+            color: #374151;
+            font-size: 1em;
+            line-height: 1.5;
+        }
+
+        .implementation {
+            background: #f3f4f6;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        .implementation strong {
+            color: #dc0000;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .bonus-badge {
+            display: inline-block;
+            background: #fbbf24;
+            color: #78350f;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-left: 10px;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e5e7eb, transparent);
+            margin: 40px 0;
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .section {
+                padding: 25px;
+            }
+        }
+
+        .note {
+            background: #f8f8f8;
+            border-left: 4px solid #dc0000;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .note-title {
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .note-content {
+            color: #4a4a4a;
+            line-height: 1.6;
+        }
+
+        .evolution-note {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            color: white;
+            border-left: 4px solid #dc0000;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        .evolution-title {
+            font-weight: 700;
+            color: #dc0000;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .evolution-content {
+            color: #f5f5f5;
+            line-height: 1.8;
+        }
+
+        .evolution-content strong {
+            color: #dc0000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 Tabela de Regras de Gamificação</h1>
+            <p>Sistema de Pontuação e Recompensas</p>
+            <div class="version-badge">FamaFlow - Versão 01</div>
+            <p class="version-info">Regras iniciais aplicadas às funções disponíveis na primeira versão</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title positive">
+                <span class="emoji">👍</span>
+                Ações de Ganho de Score (Positivas)
+            </h2>
+
+            <div class="cards-grid">
+                <!-- Card 1 -->
+                <div class="card positive">
+                    <div class="card-header">
+                        <div class="card-title">Enviar Mensagem Simples</div>
+                        <div class="card-points positive">+2</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="info-label">Gatilho</div>
+                        <div class="info-content">Ao enviar uma nova mensagem que não é um chamado.</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="info-label">Regra Específica</div>
+                        <div class="info-content">Ação básica para incentivar a comunicação.</div>
+                    </div>
+                    <div class="implementation">
+                        <strong>Implementação:</strong>
+                        Workflow do N8N_SEND_MESSAGE_URL
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card positive">
+                    <div class="card-header">
+                        <div class="card-title">Responder uma Mensagem</div>
+                        <div class="card-points positive">+5</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="info-label">Gatilho</div>
+                        <div class="info-content">Ao responder uma mensagem existente.</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="info-label">Regra Específica</div>
+                        <div class="info-content">Recompensa maior, pois mostra engajamento e continuidade.</div>
+                    </div>
+                    <div class="implementation">
+                        <strong>Implementação:</strong>
+                        Workflow de Resposta (n8n)
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card positive">
+                    <div class="card-header">
+                        <div class="card-title">Abrir um Chamado</div>
+                        <div class="card-points positive">+3</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="info-label">Gatilho</div>
+                        <div class="info-content">Ao enviar uma nova mensagem do tipo ticket.</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="info-label">Regra Específica</div>
+                        <div class="info-content">Incentiva o uso correto da ferramenta para problemas.</div>
+                    </div>
+                    <div class="implementation">
+                        <strong>Implementação:</strong>
+                        Workflow do N8N_SEND_MESSAGE_URL
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="card positive">
+                    <div class="card-header">
+                        <div class="card-title">Resolver um Chamado</div>
+                        <div class="card-points positive">+15</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="info-label">Gatilho</div>
+                        <div class="info-content">O criador do chamado clica em "Resolver Chamado".</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="info-label">Regra Específica</div>
+                        <div class="info-content">Grande recompensa por fechar o ciclo e assumir a responsabilidade.</div>
+                    </div>
+                    <div class="implementation">
+                        <strong>Implementação:</strong>
+                        Workflow do N8N_RESOLVE_TICKET_URL
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="card positive">
+                    <div class="card-header">
+                        <div class="card-title">
+                            Resolver Chamado ANTES do Prazo
+                            <span class="bonus-badge">Bônus</span>
+                        </div>
+                        <div class="card-points positive">+10</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="info-label">Gatilho</div>
+                        <div class="info-content">Ao resolver um chamado que tinha due_date (prazo).</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="info-label">Regra Específica</div>
+                        <div class="info-content">Bônus por eficiência, somado aos +15 da resolução.</div>
+                    </div>
+                    <div class="implementation">
+                        <strong>Implementação:</strong>
+                        Workflow do N8N_RESOLVE_TICKET_URL
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <h2 class="section-title negative">
+                <span class="emoji">👎</span>
+                Ações de Perda de Score (Penalidades)
+            </h2>
+
+            <div class="cards-grid">
+                <!-- Card 6 -->
+                <div class="card negative">
+                    <div class="card-header">
+                        <div class="card-title">Chamado Fica Atrasado</div>
+                        <div class="card-points negative">-20</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="info-label">Gatilho</div>
+                        <div class="info-content">Um chamado que você criou ultrapassa a due_date (prazo) sem ser resolvido.</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="info-label">Regra Específica</div>
+                        <div class="info-content">Penalidade significativa para incentivar o acompanhamento.</div>
+                    </div>
+                    <div class="implementation">
+                        <strong>Implementação:</strong>
+                        Workflow n8n Agendado (ver obs.)
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="card negative">
+                    <div class="card-header">
+                        <div class="card-title">Ignorar Mensagem que Exige Resposta</div>
+                        <div class="card-points negative">-10</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="info-label">Gatilho</div>
+                        <div class="info-content">Passam 48h e uma mensagem marcada como "Exige Resposta" não é respondida.</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="info-label">Regra Específica</div>
+                        <div class="info-content">Penaliza a falta de retorno em comunicações importantes.</div>
+                    </div>
+                    <div class="implementation">
+                        <strong>Implementação:</strong>
+                        Workflow n8n Agendado (ver obs.)
+                    </div>
+                </div>
+            </div>
+
+            <div class="note">
+                <div class="note-title">📋 Observações Importantes</div>
+                <div class="note-content">
+                    <p><strong>Workflows Agendados:</strong> As penalidades automáticas requerem workflows agendados no n8n que verificam periodicamente as condições (chamados atrasados e mensagens não respondidas).</p>
+                    <br>
+                    <p><strong>Bônus Acumulativo:</strong> Resolver um chamado antes do prazo concede tanto os +15 pontos da resolução quanto os +10 pontos do bônus, totalizando +25 pontos.</p>
+                </div>
+            </div>
+
+            <div class="evolution-note">
+                <div class="evolution-title">🚀 Evolução do Sistema</div>
+                <div class="evolution-content">
+                    <p><strong>Versão Atual:</strong> Estas regras representam a implementação inicial do sistema de gamificação do FamaFlow (Versão 01), focado nas funcionalidades básicas disponíveis nesta primeira versão.</p>
+                    <br>
+                    <p><strong>Implementação:</strong> O sistema de pontuação será aplicado assim que implementarmos tudo no domínio do FamaFlow e migrarmos do GitHub para o ambiente de produção.</p>
+                    <br>
+                    <p><strong>Futuro:</strong> Este é apenas o começo! O sistema de gamificação evoluirá junto com o FamaFlow, incorporando novas funcionalidades, regras mais complexas e recompensas adicionais conforme a plataforma se desenvolve. É fundamental ter essas regras básicas desde o princípio, mesmo de maneira simples, para estabelecer a cultura de engajamento e responsabilidade.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
